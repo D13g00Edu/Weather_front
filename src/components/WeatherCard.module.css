@@ -1,0 +1,233 @@
+/* src/components/WeatherCard.module.css */
+
+.card {
+  background: rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  border-radius: 28px;
+  padding: 2.5rem 3rem;
+  width: 100%;
+  max-width: 520px;
+  color: #fff;
+  box-shadow: 0 16px 64px rgba(0, 0, 0, 0.2);
+  animation: cardIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+@keyframes cardIn {
+  0%   { opacity: 0; transform: translateY(30px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0px) scale(1); }
+}
+
+.location {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.25rem;
+}
+
+.subLocation {
+  font-size: 0.95rem;
+  font-weight: 400;
+  opacity: 0.7;
+  margin-bottom: 1.5rem;
+}
+
+.iconWrapper {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+.conditionIcon {
+  width: 96px;
+  height: 96px;
+  filter: drop-shadow(0 8px 24px rgba(0,0,0,0.3));
+  animation: iconFloat 3s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+.conditionText {
+  font-size: 1.1rem;
+  font-weight: 500;
+  opacity: 0.85;
+  margin-bottom: 1.5rem;
+  text-transform: capitalize;
+}
+
+.tempSection {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.mainTemp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tempLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.65;
+  margin-bottom: 0.25rem;
+}
+
+.tempValue {
+  font-size: 4.5rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.tempUnit {
+  font-size: 2rem;
+  font-weight: 400;
+  opacity: 0.7;
+  align-self: flex-start;
+  margin-top: 0.5rem;
+}
+
+.divider {
+  width: 1.5px;
+  background: rgba(255,255,255,0.2);
+  align-self: stretch;
+  border-radius: 4px;
+}
+
+.feelsLike {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.feelsLikeValue {
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.statsRow {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  background: rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 0.8rem 1.2rem;
+  flex: 1;
+}
+
+.statIcon {
+  font-size: 1.3rem;
+}
+
+.statValue {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.statLabel {
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.65;
+}
+
+/* Badges de temperatura */
+.tempBadgeWarm {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.3rem 1rem;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.3);
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  color: #fef3c7;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.tempBadgeCold {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.3rem 1rem;
+  border-radius: 999px;
+  background: rgba(186, 230, 253, 0.2);
+  border: 1px solid rgba(186, 230, 253, 0.4);
+  color: #e0f2fe;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 520px) {
+  .card {
+    padding: 1.5rem 1.25rem;
+    border-radius: 20px;
+  }
+
+  .tempValue {
+    font-size: 3.5rem;
+  }
+
+  .feelsLikeValue {
+    font-size: 1.8rem;
+  }
+
+  .tempSection {
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .statsRow {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .statItem {
+    padding: 0.6rem 0.8rem;
+    min-width: calc(50% - 0.75rem);
+  }
+
+  .statItem:last-child {
+    min-width: 100%;
+  }
+
+  .location {
+    font-size: 1.35rem;
+  }
+}

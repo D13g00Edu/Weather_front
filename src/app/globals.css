@@ -1,0 +1,94 @@
+/* src/app/globals.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --transition-speed: 1.2s;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== WARM THEME (> 22°C) ===== */
+.theme-warm {
+  background: linear-gradient(135deg, #f59e0b 0%, #ef4444 30%, #f97316 60%, #fbbf24 100%);
+  animation: warmPulse 8s ease-in-out infinite alternate;
+  min-height: 100vh;
+  transition: background var(--transition-speed) ease;
+}
+
+@keyframes warmPulse {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* ===== COLD THEME (<= 22°C) ===== */
+.theme-cold {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 30%, #0e7490 60%, #164e63 100%);
+  animation: coldPulse 8s ease-in-out infinite alternate;
+  min-height: 100vh;
+  transition: background var(--transition-speed) ease;
+}
+
+@keyframes coldPulse {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* ===== DEFAULT THEME (sin búsqueda) ===== */
+.theme-default {
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%);
+  min-height: 100vh;
+}
+
+/* ===== PARTICLES ===== */
+.particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* Warm particles (rays/circles) */
+.particle-warm {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  animation: floatUp linear infinite;
+}
+
+/* Cold particles (snowflakes) */
+.particle-cold {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.2rem;
+  animation: snowFall linear infinite;
+  user-select: none;
+}
+
+@keyframes floatUp {
+  0%   { transform: translateY(110vh) scale(0.3); opacity: 0; }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.4; }
+  100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+@keyframes snowFall {
+  0%   { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.8; }
+  90%  { opacity: 0.5; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
